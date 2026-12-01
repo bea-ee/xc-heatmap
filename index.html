@@ -12,25 +12,25 @@
 <div id="map"></div>
 <h1>High School Cross Country Running Heatmap <a href="https://github.com/bea-ee/xc-heatmap">Github Link</a></h1>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Asap:wght@600');
+@import url('https://fonts.googleapis.com/css2?family=Asap:wght@600');
 
-  body {
-    margin: 0;
-  }
+body {
+  margin: 0;
+}
 
-  h1 {
-    position: absolute;
-    top: -10px;
-    z-index: 999;
-    font-family: Asap, sans-serif;
-    left: 50px;
-    color: white;
-  }
+h1 {
+  position: absolute;
+  top: -10px;
+  z-index: 999;
+  font-family: Asap, sans-serif;
+  left: 50px;
+  color: light-dark(white, black);
+}
 
-  #map {
-    width: 100vw;
-    height: 100vh;
-  }
+#map {
+  width: 100vw;
+  height: 100vh;
+}
 </style>
 <script type="importmap">
   {
@@ -68,13 +68,11 @@ const layerControl = new LayersControl({"Dark Mode": Stadia_AlidadeSmoothDark, "
 
 const heat = new HeatLayer(DATA, {radius: 9, blur: 15, gradient: {0.2: '#1f93ff', 0.5: '#0026ff', 0.75: '#ac1cff', 0.8: '#ec1cff', 0.85: '#ff1cce'}}).addTo(MAP);
 
-/* TODO: Make this work
 if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-  Stadia_AlidadeSmooth.addTo(map);
+  Stadia_AlidadeSmoothDark.addTo(MAP);
 } else {
-  Stadia_AlidadeSmoothDark.addTo(map);
+  Stadia_AlidadeSmooth.addTo(MAP);
 }
-*/
 </script>
 <style>
 </style>
