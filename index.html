@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bea's XC Heatmap</title>
   <link rel="canonical" href="https://bea.ee/xc-heatmap/">
+  <!-- So the map tiles appear correctly styled -->
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@2.0.0-beta.5/dist/leaflet.css">
 </head>
 <body>
 <div id="map"></div>
-<canvas id="canvas-ig"></canvas>
-<h1>My Cross Country Running Heatmap <a href="https://github.com/bea-ee/xc-heatmap">Github</a></h1>
+<h1>High School Cross Country Running Heatmap <a href="https://github.com/bea-ee/xc-heatmap">Github Link</a></h1>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Asap:wght@600');
 
@@ -21,9 +21,10 @@
   h1 {
     position: absolute;
     top: -10px;
-    z-index: 99999;
+    z-index: 999;
     font-family: Asap, sans-serif;
     left: 50px;
+    color: white;
   }
 
   #map {
@@ -41,7 +42,6 @@
   }
 </script>
 <script type="module">
-  
 import { LeafletMap, TileLayer, Marker, LayersControl } from 'leaflet';
 import { HeatLayer } from 'heatmap';
 
@@ -68,7 +68,6 @@ const layerControl = new LayersControl({"Dark Mode": Stadia_AlidadeSmoothDark, "
 
 const heat = new HeatLayer(DATA, {radius: 9, blur: 15, gradient: {0.2: '#1f93ff', 0.5: '#0026ff', 0.75: '#ac1cff', 0.8: '#ec1cff', 0.85: '#ff1cce'}}).addTo(MAP);
 
-
 /* TODO: Make this work
 if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
   Stadia_AlidadeSmooth.addTo(map);
@@ -77,37 +76,6 @@ if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
 }
 */
 </script>
-<!--
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-
-<script type="module">
-  import {LeafletMap, TileLayer, Marker} from 'https://raw.githack.com/Leaflet/Leaflet.heat/refs/heads/main/src/HeatLayer.js';
-
-    import  SimpleHeat  from 'https://raw.githack.com/mourner/simpleheat/refs/heads/main/simpleheat.js';
-
-var CartoDB_DarkMatterNoLabels = L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.jpg', {
-	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-	maxZoom: 20,
-})
-var CartoDB_LightMatterNoLabels = L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.jpg', {
-	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-	maxZoom: 20,
-})
-var map = L.map('map', {
-    center: [47.2081, -122.5429],
-    zoom: 15,
-    zoomSnap: 0.1,
-    wheelPxPerZoomLevel: 70,
-    layers: [CartoDB_DarkMatterNoLabels, CartoDB_LightMatterNoLabels]
-});
-var layerControl = L.control.layers({"Dark Mode": CartoDB_DarkMatterNoLabels, "Light Mode": CartoDB_LightMatterNoLabels}).addTo(map);
-const heat = new SimpleHeat(map);
-heat.heatLayer(ACTUAL_DATA, {radius: 9, blur: 15, gradient: {0.2: '#1f93ff', 0.5: '#0026ff', 0.75: '#ac1cff', 0.8: '#ec1cff', 0.85: '#ff1cce'}}).addTo(map);
-</script>
-<script type="module" src="https://raw.githack.com/Leaflet/Leaflet.heat/refs/heads/main/src/HeatLayer.js"></script>
-
-<script type="module" src="https://raw.githack.com/mourner/simpleheat/refs/heads/main/simpleheat.js"></script>
--->
 <style>
 </style>
 </body>
